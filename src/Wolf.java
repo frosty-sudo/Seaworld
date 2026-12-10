@@ -4,7 +4,7 @@ import itumulator.world.World;
 
 import java.util.*;
 
-public class Wolf extends Animal implements Actor {
+public class Wolf extends Carnivore implements Actor {
     private static final int ENERGY_PER_STEP = 5;     // energy lost every act (K2-1b)
     private static final int MEAT_ENERGY = 100;       // energy gained from eating prey (K2-1c)
     private static final int BUILD_CAVE_ENERGY = 50;  // energy needed before the pack builds a cave (K2-3a)

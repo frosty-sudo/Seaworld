@@ -43,8 +43,9 @@ public class Animal {
     }
 
     protected void die(World world) {
+        Location location = world.getLocation(this);
         world.delete(this);
-        new Cadaver(world, this);
+        world.setTile(location, new Cadaver(world, this));
     }
 
     protected double getStrength() {

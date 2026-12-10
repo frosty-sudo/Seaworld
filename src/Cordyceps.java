@@ -4,8 +4,8 @@ import java.util.Set;
 
 public class Cordyceps extends Fungus {
 
-    public Cordyceps(World world) {
-        super(world);
+    public Cordyceps(World world, Animal animal) {
+        super(world, animal);
     }
 
     private void infect(Animal animal) {

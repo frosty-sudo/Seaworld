@@ -50,6 +50,10 @@ public class Bear extends Carnivore implements Actor {
                 super.move(location, world);
                 if (bush.getBerries() > 2) eat(bush);
                 return true;
+           } else if (tileContent instanceof Consumable consumable) {
+                super.move(location, world);
+                eat(consumable);
+                return true;
            }
         }
         return false;
@@ -59,13 +63,11 @@ public class Bear extends Carnivore implements Actor {
         super.move(l, world);
         if (huntSuccess(prey)) {
             prey.die(world);
-            energy += 75;
         }
     }
 
     private void eat(Consumable consumable) {
-        consumable.eat();
-        energy += consumable.energyReturn();
+        energy += consumable.eat();
     }
 
     private boolean huntSuccess(Animal prey) {

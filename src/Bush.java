@@ -37,11 +37,8 @@ public class Bush implements Actor, Consumable, NonBlocking {
         return berries;
     }
 
-    public void eat() {
+    public double eat() {
         berries = 0;
-    }
-
-    public double energyReturn() {
         return berries * ENERGYPERBERRY;
     }
 
