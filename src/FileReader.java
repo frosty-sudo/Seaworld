@@ -12,11 +12,18 @@ import java.util.Scanner;
 public class FileReader {
     protected Program p;
 
+    /**
+     * Reads a file name and starts a program.
+     * @param filePlace
+     */
     public FileReader(String filePlace) {
         p = startWorldWithFile(filePlace);
     }
 
 
+    /**
+     * Starts the actual simulation on a new window.
+     */
     public void runSimulation() {
         p.setDisplayInformation(Rabbit.class, new DisplayInformation(Color.yellow, "rabbit-large"));
         p.setDisplayInformation(Grass.class, new DisplayInformation(Color.green, "grass"));
@@ -31,7 +38,11 @@ public class FileReader {
         p.show();
     }
 
-
+    /**
+     * Loads a file and returns a program with the given file.
+     * @param fileName
+     * @return
+     */
     private static Program startWorldWithFile(String fileName) {
         File f = new File(String.format("Data/%s", fileName));
 

@@ -24,20 +24,40 @@ class Cadaver implements Consumable, Actor {
         this.animal = animal;
     }
 
+    /**
+     * Sets a fungus to the cadaver.
+     * @param funguy
+     */
     public void setFungus(Fungus funguy) {
         this.funguy = funguy;
     }
+
+    /**
+     * Returns the fungus.
+     * @return
+     */
     public Fungus getFungus() { return funguy; }
 
+    /**
+     * Returns the amount of energy equal to eating the fungus.
+     * @return
+     */
     public double eat() {
         die();
         return ENERGYRETURN;
     }
 
+    /**
+     * Gets the energy.
+     * @return
+     */
     public double energyReturn() {
         return ENERGYRETURN;
     }
 
+    /**
+     * Kills the cadaver and spreads spores.
+     */
     public void die() {
         Location location = world.getLocation(this);
         world.delete(this);

@@ -3,7 +3,7 @@ import itumulator.world.World;
 
 import java.util.*;
 
-public class Animal {
+public abstract class Animal {
     double energy;
     double strength;
 

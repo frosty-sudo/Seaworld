@@ -33,6 +33,10 @@ public class Grass implements Actor, NonBlocking {
         spread(world);
     }
 
+    /**
+     * Spreads to tiles nearby.
+     * @param world
+     */
     private void spread(World world) {
         Location current = world.getLocation(this);
         Set<Location> surrounding = world.getSurroundingTiles(current);

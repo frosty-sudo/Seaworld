@@ -19,6 +19,9 @@ public class Bush implements Actor, Consumable, NonBlocking {
 //        world.setTile(l, this);
     }
 
+    /**
+     * Tries to grow a berry.
+     */
     protected void grow() {
         if (tries >= MAXTRIES && berries < MAXBERRIES) {
             berries++;
@@ -33,10 +36,18 @@ public class Bush implements Actor, Consumable, NonBlocking {
         }
     }
 
+    /**
+     * Returns berries.
+     * @return
+     */
     public int getBerries() {
         return berries;
     }
 
+    /**
+     * Returns an energy amount equal to the amount of berries.
+     * @return
+     */
     public double eat() {
         berries = 0;
         return berries * ENERGYPERBERRY;

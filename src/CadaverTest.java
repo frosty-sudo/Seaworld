@@ -119,7 +119,7 @@ class CadaverTest {
     }
 
     private static Animal animalWithStrength(double strength) {
-        Animal animal = new Animal();
+        Animal animal = new Wolf(new WolfPack());
         animal.strength = strength;
         return animal;
     }
