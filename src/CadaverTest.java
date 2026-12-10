@@ -93,21 +93,24 @@ class CadaverTest {
     void dyingFungalCadaverSpreadsFungusToNearbyCadaver() {
         World world = new World(7);
         Animal animal = animalWithStrength(10);
-        Cadaver infected = new Cadaver(world, animal);
+        Fungus funguy = new Fungus(world, animal);
+        Cadaver infected = new Cadaver(world, animal, funguy);
         Cadaver nearby = new Cadaver(world, animal);
         Cadaver uninfectedControl = new Cadaver(world, animal);
-        infected.setFungus(new Fungus(world, animal));
         world.setTile(new Location(6, 6), infected);
         world.setTile(new Location(5, 5), nearby);
         world.setTile(new Location(0, 0), uninfectedControl);
 
+
         infected.die();
+        
         nearby.act(world);
         nearby.act(world);
         uninfectedControl.act(world);
         uninfectedControl.act(world);
 
-        assertTrue(nearby.getFungus() != null && uninfectedControl.getFungus() == null);
+        assertTrue(nearby.getFungus() != null);
+        assertTrue(uninfectedControl.getFungus() == null);
     }
 
     @Test
