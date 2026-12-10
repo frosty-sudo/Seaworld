@@ -44,7 +44,7 @@ class Cadaver implements Consumable, Actor {
         if (funguy != null) {
             Fungus spores = new Fungus(world, animal);
             world.setTile(location, spores);
-            spores.die();
+            spores.spread();
         }
     }
 

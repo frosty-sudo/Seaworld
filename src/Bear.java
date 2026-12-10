@@ -14,16 +14,7 @@ public class Bear extends Carnivore implements Actor {
     private int deathAge;
 
     public Bear(World w) {
-        age = 0;
-        deathAge = new Random().nextInt(10) + 20;
-        super.energy = 100.0;
-        super.strength = 10.0;
-        world = w;
-        Location spawn = new Helper().getRandomLocation(w);
-        this.spawn = spawn;
-        w.setTile(spawn, this);
-        territory = w.getSurroundingTiles(spawn, TERRITORYRADIUS);
-        territory.add(spawn);
+        this(w, new Helper().getRandomLocation(w));
     }
 
     public Bear(World w, Location location) {
@@ -71,8 +62,8 @@ public class Bear extends Carnivore implements Actor {
     }
 
     private boolean huntSuccess(Animal prey) {
-        if (this.strength - 5 > prey.strength) return true;
-        return this.strength - prey.strength < 0 ? !(new Random().nextInt(5) + 1 >= prey.strength) : new Random().nextInt(5) + 1 >= strength;
+        if ((this.strength - 5) > prey.strength) return true;
+        return (this.strength - prey.strength) < 0 ? !((new Random().nextInt(5) + 1) >= prey.strength) : (new Random().nextInt(5) + 1) >= strength;
     }
 
     private void walk() {
