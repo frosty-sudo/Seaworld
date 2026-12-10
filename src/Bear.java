@@ -23,11 +23,11 @@ public class Bear extends Carnivore implements Actor {
         super.energy = 100.0;
         super.strength = 10.0;
         world = w;
-        Location spawn = location;
+        Location spawn = new Helper().getRandomLocation(w);
         this.spawn = spawn;
-        w.setTile(spawn, this);
-        territory = w.getSurroundingTiles(spawn, TERRITORYRADIUS);
-        territory.add(spawn);
+//        w.setTile(spawn, this);
+        territory = w.getSurroundingTiles(location, TERRITORYRADIUS);
+        territory.add(location);
     }
 
     private boolean checkSurroundings(Set<Location> surroundings) {
@@ -50,6 +50,11 @@ public class Bear extends Carnivore implements Actor {
         return false;
     }
 
+    /**
+     * Hunts and attempts to kill prey.
+     * @param l
+     * @param prey
+     */
     private void hunt(Location l, Animal prey) {
         super.move(l, world);
         if (huntSuccess(prey)) {
@@ -57,15 +62,27 @@ public class Bear extends Carnivore implements Actor {
         }
     }
 
+    /**
+     * Eats a consumable.
+     * @param consumable
+     */
     private void eat(Consumable consumable) {
         energy += consumable.eat();
     }
 
+    /**
+     * Calculates if the hunt of prey is a success.
+     * @param prey
+     * @return
+     */
     private boolean huntSuccess(Animal prey) {
         if ((this.strength - 5) > prey.strength) return true;
         return (this.strength - prey.strength) < 0 ? !((new Random().nextInt(5) + 1) >= prey.strength) : (new Random().nextInt(5) + 1) >= strength;
     }
 
+    /**
+     * Walks around its territory.
+     */
     private void walk() {
         if (territory.contains(world.getLocation(this))) super.wander(world);
         else super.move(spawn, world);

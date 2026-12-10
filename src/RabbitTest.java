@@ -2,9 +2,7 @@ import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 class RabbitTest {
 
@@ -48,7 +46,60 @@ class RabbitTest {
 
         rabbit.act(world);
 
-        assertFalse(world.isOnTile(rabbit));
+        assertThrowsExactly(IllegalArgumentException.class, () -> {
+            world.isOnTile(rabbit);
+        });
         assertEquals(14, rabbit.age);
+    }
+
+    @Test
+    void rabbitStaysInBurrowAtNightAndExitsInMorning() {
+        World world = new World(5);
+        Location location = new Location(2, 2);
+        Rabbit rabbit = new Rabbit();
+        rabbit.energy = 0;
+        rabbit.hasEaten = true;
+        world.setTile(location, rabbit);
+        world.setCurrentLocation(location);
+
+        world.setDay();
+        rabbit.act(world);
+        assertTrue(world.isOnTile(rabbit));
+
+        world.setNight();
+        rabbit.act(world);
+        assertFalse(world.isOnTile(rabbit));
+
+        rabbit.act(world);
+        assertFalse(world.isOnTile(rabbit));
+
+        world.setDay();
+        rabbit.act(world);
+        assertTrue(world.isOnTile(rabbit));
+        assertEquals(location, world.getLocation(rabbit));
+    }
+
+    @Test
+    void rabbitUsesExistingBurrowUnderItsCurrentLocation() {
+        World world = new World(5);
+        Location location = new Location(2, 2);
+        Rabbit rabbit = new Rabbit();
+        rabbit.energy = 0;
+        rabbit.hasEaten = true;
+        world.setTile(location, rabbit);
+        new RabbitBurrow(world, location);
+        world.setCurrentLocation(location);
+
+        world.setNight();
+        rabbit.act(world);
+        assertFalse(world.isOnTile(rabbit));
+
+        rabbit.act(world);
+        assertFalse(world.isOnTile(rabbit));
+
+        world.setDay();
+        rabbit.act(world);
+        assertTrue(world.isOnTile(rabbit));
+        assertEquals(location, world.getLocation(rabbit));
     }
 }

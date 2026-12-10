@@ -21,7 +21,7 @@ public class RabbitBurrow implements NonBlocking {
         Location location = new Helper().getRandomLocation(world);
         this.location = location;
         if (world.containsNonBlocking(location)) return;
-        world.setTile(location, this);
+//        world.setTile(location, this);
         exits.add(this);
     }
 

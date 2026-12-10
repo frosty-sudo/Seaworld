@@ -16,7 +16,7 @@ public class Bush implements Actor, Consumable, NonBlocking {
         tries = 0;
         Location l = new Helper().getRandomLocation(world);
         if (world.containsNonBlocking(l)) return;
-        world.setTile(l, this);
+//        world.setTile(l, this);
     }
 
     protected void grow() {

@@ -17,6 +17,7 @@ public class Wolf extends Carnivore implements Actor {
 
     public Wolf(WolfPack pack) {
         this.pack = pack;
+        energy = 100;
         pack.addWolf(this); // safe even if main also adds it (no duplicates)
     }
 
@@ -72,6 +73,13 @@ public class Wolf extends Carnivore implements Actor {
         if (target != null) move(target, world);
     }
 
+    /**
+     * Tries to reproduce by checking if another pack mate is nearby and they have enough energy.
+     * @param world
+     * @param location
+     * @param nearby
+     * @return
+     */
     private boolean tryReproduce(World world, Location location, Set<Location> nearby) {
         if (!pack.hasCave() || energy < REPRODUCE_ENERGY) return false;
         if (!location.equals(pack.getCave().getLocation())) return false;
@@ -91,6 +99,11 @@ public class Wolf extends Carnivore implements Actor {
         return true;
     }
 
+    /**
+     * Attacks another wolf giving them a 50% chance to survive or die.
+     * @param other
+     * @param world
+     */
     private void attack(Wolf other, World world) {
         // 50/50: one of the two wolves dies
         if (random.nextBoolean()) {
@@ -100,14 +113,24 @@ public class Wolf extends Carnivore implements Actor {
         }
     }
 
+    /**
+     * Removes the wolf from its pack before dying
+     * @param world
+     */
     @Override
     protected void die(World world) {
         pack.removeWolf(this);
-//        world.delete(this);
         super.die(world);
     }
 
-    /** Picks a free neighbouring tile, usually in the direction of goal, sometimes randomly. */
+    /**
+     * Picks a nearby tile, usually in the direction of the pack but sometimes not.
+     * @param world
+     * @param nearby
+     * @param location
+     * @param goal
+     * @return
+     */
     private Location chooseStep(World world, Set<Location> nearby, Location location, Location goal) {
         List<Location> free = new ArrayList<>();
         for (Location l : nearby) {

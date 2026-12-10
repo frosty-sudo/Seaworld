@@ -1,8 +1,9 @@
+import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
 import java.util.Set;
 
-public class Cordyceps extends Fungus {
+public class Cordyceps extends Fungus implements Actor {
 
     public Cordyceps(World world, Animal animal) {
         super(world, animal);

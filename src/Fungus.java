@@ -1,3 +1,4 @@
+import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
 import itumulator.simulator.Actor;
@@ -46,7 +47,7 @@ public class Fungus implements Actor {
 
         if (age >= deathAge) die();
         else age++;
-        
+
 
 
     }
